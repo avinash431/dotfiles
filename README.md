@@ -15,7 +15,7 @@ Install Homebrew first if not already installed:
 Install core dependencies:
 
 ```bash
-brew install git jq node
+brew install git jq node fzf
 ```
 
 ---
@@ -72,6 +72,29 @@ Add to `~/.zshrc`:
 echo 'source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh' >> ~/.zshrc
 echo 'source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh' >> ~/.zshrc
 ```
+
+### fzf — Fuzzy Finder
+
+Replaces linear command history search with an interactive fuzzy search interface.
+
+```bash
+brew install fzf
+$(brew --prefix)/opt/fzf/install
+```
+
+Say `y` to all three prompts (auto-completion, key bindings, update shell configuration).
+
+```bash
+source ~/.zshrc
+```
+
+| Shortcut | Action |
+|----------|--------|
+| `Ctrl+R` | Fuzzy search command history |
+| `Ctrl+T` | Fuzzy search files in current directory, paste path to prompt |
+| `Alt+C` | Fuzzy search directories and cd into selected |
+
+Usage: press `Ctrl+R`, start typing any part of a previous command, press `Enter` to execute or `Ctrl+C` to cancel.
 
 ### Starship Prompt
 
@@ -319,6 +342,7 @@ dotfiles/
 - [ ] Set terminal type to xterm-256color
 - [ ] Import tokyo-night color theme
 - [ ] Install zsh-autosuggestions + zsh-syntax-highlighting
+- [ ] Install fzf and run key bindings setup
 - [ ] Install starship and apply tokyo-night preset
 - [ ] Install tmux
 - [ ] Clone tpm
